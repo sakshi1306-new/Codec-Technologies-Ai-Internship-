@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Movie Recommender</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+    <div class="container">
+        <header>
+            <h1>AI Movie Recommender</h1>
+            <p>Hollywood & Bollywood Recommendations</p>
+            <p style="font-size: 0.9rem; margin-top: -3rem; color: #a0a0b0;">Discover your next favorite movie with the
+                power of Machine Learning.</p>
+        </header>
+
+        <main>
+            <section class="control-panel">
+                <div class="panel-section">
+                    <h2>Content-Based</h2>
+                    <p class="panel-desc">Find movies similar to one you like.</p>
+                    <div class="input-group">
+                        <select id="movie-select">
+                            <option value="" disabled selected>Select a movie...</option>
+                            <!-- Options populated by JS -->
+                        </select>
+                        <button id="btn-content-recommend">
+                            <span>Get Recommendations</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="divider-vertical"></div>
+
+                <div class="panel-section">
+                    <h2>Collaborative</h2>
+                    <p class="panel-desc">Personalized picks for users.</p>
+                    <div class="input-group">
+                        <input type="number" id="user-id" placeholder="Enter User ID (1-610)" min="1">
+                        <button id="btn-collab-recommend" class="btn-secondary">
+                            <span>Get User Picks</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="results-section" class="hidden">
+                <h2 id="results-title">Recommended For You</h2>
+
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing viewing patterns...</p>
+                </div>
+
+                <div id="recommendations-container" class="grid-container">
+                    <!-- Cards injected by JS -->
+                </div>
+
+                <div id="no-results" class="hidden">
+                    <p>No recommendations found. Try a different selection.</p>
+                </div>
+
+                <p id="error-message" class="error hidden"></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Flask, Scikit-Learn & Pandas</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

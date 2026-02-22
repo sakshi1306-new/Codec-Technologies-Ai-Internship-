@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Spam Detector | NextGen Architecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Animated Neon Background -->
+    <div class="mesh-gradient"></div>
+    <div class="glow-container">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <header class="hero-section">
+
+            <h1 class="hero-title">AI Powered <span class="gradient-text">Spam Detection</span> System</h1>
+            <p class="hero-subtitle">High-precision neural classification engine powered by <span
+                    class="tech-highlight">TF-IDF</span> + <span class="tech-highlight">{{ model_type }}</span></p>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-label">Model Accuracy</span>
+                    <span class="stat-value">{{ accuracy }}</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">Response Time</span>
+                    <span class="stat-value">&lt; 50ms</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="classifier-container glass-morphism">
+                <div class="input-group">
+                    <label for="email-content" class="floating-label">Email Content Analysis</label>
+                    <div class="textarea-container">
+                        <textarea id="email-content" spellcheck="false"
+                            placeholder="Paste controversial email content here for deep analysis..."></textarea>
+                        <div class="textarea-border"></div>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="predict-btn" class="glow-button">
+                        <span class="btn-content">
+                            <span class="btn-text">ANALYZE CONTENT</span>
+                            <div class="spinner-neon" id="loader"></div>
+                        </span>
+                        <div class="button-glow"></div>
+                    </button>
+                    <button id="reset-btn" class="icon-button" title="Clear All">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Result Card -->
+                <div id="result-card" class="result-card hidden">
+                    <div class="result-header">
+                        <div class="result-type">
+                            <span class="meta-label">CLASSIFICATION</span>
+                            <h2 id="prediction-text">---</h2>
+                        </div>
+                        <div id="result-badge" class="dynamic-badge">--</div>
+                    </div>
+
+                    <div class="confidence-section">
+                        <div class="confidence-header">
+                            <span class="confidence-label">System Confidence</span>
+                            <span id="confidence-value" class="confidence-percent">0%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div id="confidence-bar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-insight">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round" class="insight-icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <p id="insight-text">Neural networks detected patterns often associated with marketing
+                            campaigns.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-links">
+                <span>Security Encrypted</span>
+                <span class="dot">•</span>
+                <span>Real-time Processing</span>
+            </div>
+            <p class="copyright">© 2026 SPAM EMAIL CLASSIFIER • PREMIUM ARCHITECTURE</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

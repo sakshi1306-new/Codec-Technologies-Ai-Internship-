@@ -1,0 +1,2 @@
+Model: LinearSVC
+Accuracy: 100.00%
